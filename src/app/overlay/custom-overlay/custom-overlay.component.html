@@ -1,0 +1,14 @@
+<ng-container *ngIf="overlayStack.length > 0">
+    <div
+      *ngFor="let entry of overlayStack"
+      class="custom-overlay-layout"
+      [class.custom-overlay-backdrop]="entry.layoutOptions.showBackdrop"
+      [style.z-index]="entry.layoutOptions.zIndex"
+      [ngClass]="getOverlayClasses(entry)"
+      (click)="onBackdropClick(entry)"
+    ></div>
+  </ng-container>
+  
+  <!-- ViewContainerRef для динамического рендеринга компонентов и шаблонов (используется для инициализации) -->
+  <ng-container #overlayContainer></ng-container>
+  

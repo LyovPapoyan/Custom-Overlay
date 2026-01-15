@@ -1,0 +1,31 @@
+<ul *ngFor="let item of values">
+  <li>ID: {{ item.id }} , Text: {{ item.text }}</li>
+</ul>
+
+<app-custom-button 
+  disabledText="Test" 
+  text="Open template with backdrop" 
+  stylingMode="contained"
+  type="orange"
+  (onClick)="onOpenTemplateBackDropPopup($event)">
+</app-custom-button>
+
+<app-custom-button 
+  disabledText="Test" 
+  text="Open template without backdrop" 
+  stylingMode="contained"
+  type="green"
+  (onClick)="onOpenTemplatePopup($event)">
+</app-custom-button>
+
+<ng-template #template let-text="text">
+  <div class="template-box">
+    {{ text }}
+    <app-custom-button 
+      icon="close" 
+      [isRound]="true" 
+      stylingMode="text"
+      (onClick)="closeTemplate()">
+    </app-custom-button>
+  </div>
+</ng-template>

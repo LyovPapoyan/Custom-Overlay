@@ -1,0 +1,29 @@
+<div 
+  class="wrapper"
+  (mouseenter)="showPopover = true"
+  (mouseleave)="showPopover = false">
+
+  <button
+    class="custom-button {{ stylingMode }} {{ type }}"
+    [class.round-button]="isRound"
+    [class.active-button]="isActive"
+    [disabled]="disabled || wait"
+    [style.width.px]="width"
+    [style.height.px]="height"
+    [title]="hint"
+    (click)="onClickEvent($event)"
+  >
+    <div class="button-content">
+      <div *ngIf="wait" class="spinner"></div>
+      <span *ngIf="!wait && icon" class="material-symbols-rounded">{{ icon }}</span>
+      <span *ngIf="text" class="button-text">{{ text }}</span>
+    </div>
+  </button>
+
+  <div 
+    class="custom-popover"
+    *ngIf="disabled && disabledText && showPopover"
+  >
+    {{ disabledText }}
+  </div>
+</div>
